@@ -116,7 +116,7 @@
     }
     .hero h1 { font-size: clamp(20px, 5vw, 34px); text-shadow: 4px 4px 0 #000; }
     .hero .title { color: var(--accent-2); font-size: 26px; margin-top: 12px; }
-    .hero .tagline { color: var(--muted); max-width: 640px; margin: 16px auto 0; }
+    .hero .tagline { color: var(--muted); max-width: 640px; margin: 16px auto 0; text-wrap: balance; }
     .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
     .btn {
       font-family: "Press Start 2P", monospace;
@@ -143,17 +143,17 @@
       bottom: 12%;
       width: 8%;
       min-width: 36px;
-      height: auto;
-      shape-rendering: crispEdges;
       animation: patrol 12s linear infinite;
     }
+    /* the picture flips direction; the PJ label above it stays readable */
+    .knight svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; animation: face 12s step-end infinite, aura 1.2s ease-in-out infinite alternate; }
+    .knight .pj-tag { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 6px; font-family: "Press Start 2P", monospace; font-size: 10px; color: #ffd23f; text-shadow: 1px 1px 0 #000, 0 0 6px #ffd23f; white-space: nowrap; }
+    @keyframes face { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+    @keyframes aura { from { filter: drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 4px #ffb000); } to { filter: drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 12px #ffb000); } }
     /* Knight walks back and forth in front of the gate */
     @keyframes patrol {
-      0% { left: 28%; transform: scaleX(1); }
-      49.9% { left: 62%; transform: scaleX(1); }
-      50% { left: 62%; transform: scaleX(-1); }
-      99.9% { left: 28%; transform: scaleX(-1); }
-      100% { left: 28%; transform: scaleX(1); }
+      0%, 100% { left: 28%; }
+      50% { left: 62%; }
     }
     /* Scrolling grass */
     .scene .ground {
@@ -240,13 +240,13 @@
     .job li { position: relative; padding-left: 22px; color: var(--muted); }
     .job li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; background: var(--gold); }
     /* Battlefield: the grass continues below the castle with AI knights vs dark knights */
-    .scene { margin-bottom: 150px; }
+    .scene { margin-bottom: 180px; }
     .battlefield {
       position: absolute;
       top: 100%;
       left: 0;
       width: 100%;
-      height: 130px;
+      height: 160px;
       overflow: hidden;
       background:
         repeating-linear-gradient(90deg, var(--grass) 0 16px, var(--grass-light) 16px 20px, var(--grass) 20px 32px),
@@ -254,13 +254,15 @@
       animation: scroll 1.5s linear infinite;
     }
     .unit { position: absolute; width: 5%; animation: ally-walk 10s linear infinite; }
-    .unit.foe { animation-name: foe-walk; }
+    .unit.foe { animation-name: foe-walk; --c: #ff5c5c; }
+    .unit.foe .tag { right: auto; left: 100%; margin: 0 0 0 6px; }
     .unit svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; color: var(--c, #888); animation: ally-flip 10s step-end infinite; animation-delay: inherit; }
     .unit.foe svg { animation-name: foe-flip; color: #2b2b3a; }
     .unit .tag { position: absolute; right: 100%; bottom: 40%; margin-right: 6px; font-family: "Press Start 2P", monospace; font-size: 7px; color: var(--c); text-shadow: 1px 1px 0 #000; white-space: nowrap; }
     .claude { --c: #d97757; }
     .codex { --c: #4fd1c5; }
     .ai-coder { --c: #7c8cf8; }
+    .ollama { --c: #e8e8e8; }
     .spark { position: absolute; left: 40%; width: 8px; height: 8px; background: #ffd23f; border: 2px solid #000; transform: rotate(45deg); animation: spark 10s steps(1) infinite; animation-delay: inherit; }
     @keyframes ally-walk { 0% { left: var(--s); } 40% { left: var(--m); } 50% { left: var(--m); } 90% { left: var(--s); } 100% { left: var(--s); } }
     @keyframes foe-walk { 0% { left: var(--es); } 40% { left: var(--em); } 50% { left: var(--em); } 90% { left: var(--es); } 100% { left: var(--es); } }
@@ -291,6 +293,7 @@
     .scene.victory .unit.ally { animation: none; left: 35%; }
     .scene.victory .unit.ally svg { animation: cheer-s 0.6s steps(2) infinite; }
     .scene.victory .knight { animation: cheer 0.6s steps(2) infinite; }
+    .scene.victory .knight svg, .knight.fight svg { animation: aura 0.3s ease-in-out infinite alternate; }
     .scene.victory .princess { animation: cheer-s 0.6s steps(2) infinite; }
     @keyframes cheer { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     @keyframes cheer-s { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
@@ -299,6 +302,7 @@
     @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(260px) rotate(360deg); } }
 
     /* Princess Christine on the keep */
+    .trophy text { font-family: "Press Start 2P", monospace; font-size: 2.2px; fill: #f5c542; text-anchor: middle; }
     .princess { cursor: pointer; transform-box: fill-box; transform-origin: center bottom; animation: sway 2s steps(2) infinite; }
     .princess:hover, .princess:focus { filter: drop-shadow(0 0 2px #ffd23f); outline: none; }
     @keyframes sway { 50% { transform: translateY(-1px); } }
@@ -306,7 +310,7 @@
     .npc-bubble[hidden] { display: none; }
     .npc-bubble strong { color: #c83a6a; font-weight: normal; }
 
-    /* Boss fight: dark knight "COLLEGE DEGREE" */
+    /* Boss fight: dark knight "PRODUCTION BUG" */
     .boss-wrap { position: absolute; left: 64%; bottom: 12%; width: 24%; text-align: center; }
     .boss-name { font-family: "Press Start 2P", monospace; font-size: 9px; color: #ff3b3b; text-shadow: 2px 2px 0 #000; margin-bottom: 8px; white-space: nowrap; }
     .hp { width: 100%; height: 12px; border: 3px solid #000; background: #2a0a0a; margin-bottom: 8px; }
@@ -319,6 +323,22 @@
     @keyframes floatup { to { transform: translate(-50%, -30px); opacity: 0; } }
     .knight.fight { animation: lunge 0.45s ease-out; left: 30%; transform: none; }
     @keyframes lunge { 0% { translate: 0 0; } 40% { translate: 500% 0; } 100% { translate: 0 0; } }
+    /* Skills and their effects */
+    .skills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn.fire, .btn.fire:hover { background: #ff8a3d; box-shadow: inset -4px -4px 0 #b8501a, 4px 4px 0 #000; }
+    .btn.bolt, .btn.bolt:hover { background: #9fb0ff; box-shadow: inset -4px -4px 0 #5566cc, 4px 4px 0 #000; }
+    .btn:disabled, .btn:disabled:hover { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .knight.cast { animation-play-state: paused; }
+    .knight.cast svg { animation-play-state: paused; }
+    .knight.cast::after { content: ""; position: absolute; left: 50%; top: 50%; width: 170%; aspect-ratio: 1; border: 3px solid var(--cast); border-radius: 50%; box-shadow: 0 0 12px var(--cast), inset 0 0 12px var(--cast); transform: translate(-50%, -50%); animation: cast-ring 0.35s ease-out infinite; pointer-events: none; }
+    .knight.cast-fire { --cast: #ff8a3d; }
+    .knight.cast-bolt { --cast: #9fb0ff; }
+    @keyframes cast-ring { from { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.2); opacity: 0; } }
+    .fireball, .bolt-fx, .particle { position: absolute; pointer-events: none; z-index: 5; }
+    .fireball { width: 14px; height: 14px; background: #ffd23f; border: 3px solid #ff5a1a; box-shadow: 0 0 10px #ff5a1a, 0 0 22px #ff3b00; }
+    .bolt-fx { width: 26px; transform: translateX(-50%); background: linear-gradient(90deg, #9fb0ff, #fff, #9fb0ff); clip-path: polygon(45% 0, 75% 0, 50% 40%, 75% 40%, 30% 100%, 42% 52%, 18% 52%); }
+    .particle { width: 6px; height: 6px; border: 1px solid #000; }
+    .dmg.crit { font-size: 18px; color: #ff3b3b; }
     .fight-ui { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
     #log { color: var(--muted); font-size: 22px; }
 
@@ -411,7 +431,8 @@
     @media (max-width: 700px) {
       body { font-size: 20px; }
       .about-grid { grid-template-columns: 1fr; }
-      nav ul { gap: 10px; }
+      nav .container { height: auto; min-height: 60px; padding-top: 8px; padding-bottom: 8px; }
+      nav ul { gap: 4px 10px; }
       nav ul a { font-size: 18px; }
       section { padding: 44px 0; }
       .knight { left: 38%; }
@@ -440,9 +461,9 @@
       <h1>PHITCHAYUT<br />CHOEDCHAIYAPHUM</h1>
       <p class="title">@PJAYYY · AI DEVELOPER</p>
       <p class="tagline">
-        Computer Science student at BYU-Hawaii. I build platforms, apps, and APIs
-        with and without AI tools, and I want to own the whole stack, from the user
-        interface down to the cloud database.
+        From wiring factory equipment in Thailand to building AI apps at the
+        Polynesian Cultural Center, I fix problems at every layer. Today I build
+        full-stack apps with Next.js, TypeScript, and AI, and put them live in production.
       </p>
       <div class="buttons">
         <a class="btn" href="#projects">VIEW QUESTS</a>
@@ -548,6 +569,24 @@
         <rect x="60" y="30" width="6" height="12" fill="#c83a3a"/>
         <rect x="94" y="30" width="6" height="12" fill="#c83a3a"/>
 
+        <!-- trophy heads: past wins mounted on the castle (hover for details) -->
+        <defs>
+          <symbol id="trophy" viewBox="0 0 10 11">
+            <rect x="0" y="1" width="10" height="8" fill="#6b3e26"/>
+            <rect x="1" y="9" width="8" height="1" fill="#6b3e26"/>
+            <rect x="3" y="10" width="4" height="1" fill="#6b3e26"/>
+            <rect x="1" y="0" width="1" height="4" fill="#c5cde0"/>
+            <rect x="8" y="0" width="1" height="4" fill="#c5cde0"/>
+            <rect x="2" y="2" width="6" height="6" fill="#1a1a24"/>
+            <rect x="3" y="4" width="1" height="1" fill="#777"/>
+            <rect x="6" y="4" width="1" height="1" fill="#777"/>
+            <rect x="4" y="6" width="2" height="1" fill="#f5c542"/>
+          </symbol>
+        </defs>
+        <g class="trophy"><title>3rd in Thailand, Mechatronics and Robotics skills competition</title><use href="#trophy" x="17" y="45" width="10" height="11"/><text x="22" y="59">ROBOTICS</text></g>
+        <g class="trophy"><title>Full-time missionary, 2022 to 2024</title><use href="#trophy" x="59" y="49" width="10" height="11"/><text x="64" y="63">MISSION</text></g>
+        <g class="trophy"><title>Served 500 to 700 customers a week at the Polynesian Cultural Center</title><use href="#trophy" x="91" y="49" width="10" height="11"/><text x="96" y="63">SALES</text></g>
+
         <!-- princess Christine on top of the keep (click to chat) -->
         <g class="princess" id="princess" role="button" tabindex="0" aria-label="Christine, PJ's wife">
           <rect x="65" y="0" width="1" height="1" fill="#f5c542"/>
@@ -572,7 +611,9 @@
       </svg>
 
       <!-- Pixel knight -->
-      <svg class="knight" viewBox="0 0 12 16" xmlns="http://www.w3.org/2000/svg">
+      <div class="knight">
+        <span class="pj-tag">PJ</span>
+      <svg viewBox="0 0 12 16" xmlns="http://www.w3.org/2000/svg">
         <rect x="5" y="0" width="2" height="2" fill="#c83a3a"/>
         <rect x="3" y="2" width="6" height="4" fill="#c5cde0"/>
         <rect x="4" y="4" width="4" height="1" fill="#14102a"/>
@@ -587,39 +628,139 @@
         <rect x="10" y="3" width="1" height="8" fill="#e6e6e6"/>
         <rect x="9" y="10" width="3" height="1" fill="#f5c542"/>
       </svg>
+      </div>
 
       <div class="boss-wrap">
-        <div class="boss-name">COLLEGE DEGREE</div>
+        <div class="boss-name">PRODUCTION BUG</div>
         <div class="hp"><div class="hp-fill" id="hp-fill"></div></div>
-        <svg class="boss" id="boss" viewBox="0 0 20 28" xmlns="http://www.w3.org/2000/svg" role="button" aria-label="Attack the College Degree boss">
-          <!-- horns -->
-          <rect x="4" y="0" width="2" height="4" fill="#1a1a24"/>
-          <rect x="14" y="0" width="2" height="4" fill="#1a1a24"/>
-          <!-- helmet -->
-          <rect x="6" y="2" width="8" height="7" fill="#1a1a24"/>
-          <rect x="8" y="5" width="2" height="1" fill="#ff3b3b"/>
-          <rect x="11" y="5" width="2" height="1" fill="#ff3b3b"/>
-          <rect x="8" y="7" width="5" height="1" fill="#0a0a10"/>
-          <!-- shoulders and spikes -->
-          <rect x="3" y="9" width="14" height="3" fill="#2b2b3a"/>
-          <rect x="2" y="8" width="2" height="2" fill="#555"/>
-          <rect x="16" y="8" width="2" height="2" fill="#555"/>
-          <!-- capes -->
-          <rect x="2" y="12" width="3" height="12" fill="#3a1030"/>
-          <rect x="15" y="12" width="3" height="12" fill="#3a1030"/>
-          <!-- armor -->
-          <rect x="6" y="12" width="8" height="7" fill="#2b2b3a"/>
-          <rect x="9" y="14" width="2" height="3" fill="#ff3b3b"/>
-          <rect x="6" y="19" width="8" height="1" fill="#888"/>
-          <!-- legs and boots -->
-          <rect x="6" y="20" width="3" height="6" fill="#1a1a24"/>
-          <rect x="11" y="20" width="3" height="6" fill="#1a1a24"/>
-          <rect x="5" y="26" width="4" height="2" fill="#000"/>
-          <rect x="11" y="26" width="4" height="2" fill="#000"/>
-          <!-- sword -->
-          <rect x="0" y="10" width="1" height="16" fill="#aab3c4"/>
-          <rect x="0" y="24" width="1" height="1" fill="#ff3b3b"/>
-          <rect x="0" y="25" width="1" height="1" fill="#ff3b3b"/>
+        <svg class="boss" id="boss" viewBox="0 0 20 28" xmlns="http://www.w3.org/2000/svg" role="button" aria-label="Attack the Production Bug boss">
+          <g data-b="bug">
+            <!-- horns -->
+            <rect x="4" y="0" width="2" height="4" fill="#1a1a24"/>
+            <rect x="14" y="0" width="2" height="4" fill="#1a1a24"/>
+            <!-- helmet -->
+            <rect x="6" y="2" width="8" height="7" fill="#1a1a24"/>
+            <rect x="8" y="5" width="2" height="1" fill="#ff3b3b"/>
+            <rect x="11" y="5" width="2" height="1" fill="#ff3b3b"/>
+            <rect x="8" y="7" width="5" height="1" fill="#0a0a10"/>
+            <!-- shoulders and spikes -->
+            <rect x="3" y="9" width="14" height="3" fill="#2b2b3a"/>
+            <rect x="2" y="8" width="2" height="2" fill="#555"/>
+            <rect x="16" y="8" width="2" height="2" fill="#555"/>
+            <!-- capes -->
+            <rect x="2" y="12" width="3" height="12" fill="#3a1030"/>
+            <rect x="15" y="12" width="3" height="12" fill="#3a1030"/>
+            <!-- armor -->
+            <rect x="6" y="12" width="8" height="7" fill="#2b2b3a"/>
+            <rect x="9" y="14" width="2" height="3" fill="#ff3b3b"/>
+            <rect x="6" y="19" width="8" height="1" fill="#888"/>
+            <!-- legs and boots -->
+            <rect x="6" y="20" width="3" height="6" fill="#1a1a24"/>
+            <rect x="11" y="20" width="3" height="6" fill="#1a1a24"/>
+            <rect x="5" y="26" width="4" height="2" fill="#000"/>
+            <rect x="11" y="26" width="4" height="2" fill="#000"/>
+            <!-- sword -->
+            <rect x="0" y="10" width="1" height="16" fill="#aab3c4"/>
+            <rect x="0" y="24" width="1" height="1" fill="#ff3b3b"/>
+            <rect x="0" y="25" width="1" height="1" fill="#ff3b3b"/>
+          </g>
+          <g data-b="dragon" style="display:none">
+            <rect x="6" y="0" width="1" height="3" fill="#e6e6e6"/>
+            <rect x="13" y="0" width="1" height="3" fill="#e6e6e6"/>
+            <rect x="7" y="9" width="1" height="1" fill="#e6e6e6"/>
+            <rect x="12" y="9" width="1" height="1" fill="#e6e6e6"/>
+            <rect x="3" y="17" width="2" height="1" fill="#e6e6e6"/>
+            <rect x="15" y="17" width="2" height="1" fill="#e6e6e6"/>
+            <rect x="0" y="8" width="4" height="10" fill="#8a1f1f"/>
+            <rect x="1" y="6" width="2" height="2" fill="#8a1f1f"/>
+            <rect x="16" y="8" width="4" height="10" fill="#8a1f1f"/>
+            <rect x="17" y="6" width="2" height="2" fill="#8a1f1f"/>
+            <rect x="6" y="8" width="8" height="1" fill="#8a1f1f"/>
+            <rect x="4" y="26" width="5" height="2" fill="#8a1f1f"/>
+            <rect x="11" y="26" width="5" height="2" fill="#8a1f1f"/>
+            <rect x="19" y="19" width="1" height="1" fill="#8a1f1f"/>
+            <rect x="6" y="2" width="8" height="5" fill="#c83a3a"/>
+            <rect x="5" y="6" width="10" height="2" fill="#c83a3a"/>
+            <rect x="8" y="9" width="4" height="2" fill="#c83a3a"/>
+            <rect x="4" y="11" width="12" height="11" fill="#c83a3a"/>
+            <rect x="3" y="13" width="2" height="4" fill="#c83a3a"/>
+            <rect x="15" y="13" width="2" height="4" fill="#c83a3a"/>
+            <rect x="5" y="22" width="4" height="4" fill="#c83a3a"/>
+            <rect x="11" y="22" width="4" height="4" fill="#c83a3a"/>
+            <rect x="16" y="22" width="3" height="2" fill="#c83a3a"/>
+            <rect x="18" y="20" width="2" height="2" fill="#c83a3a"/>
+            <rect x="7" y="12" width="6" height="9" fill="#f5c542"/>
+            <rect x="7" y="15" width="6" height="1" fill="#d9a520"/>
+            <rect x="7" y="18" width="6" height="1" fill="#d9a520"/>
+            <rect x="7" y="4" width="2" height="1" fill="#ffd23f"/>
+            <rect x="11" y="4" width="2" height="1" fill="#ffd23f"/>
+          </g>
+          <g data-b="witch" style="display:none">
+            <rect x="11" y="0" width="2" height="2" fill="#4a2a7a"/>
+            <rect x="9" y="2" width="4" height="2" fill="#4a2a7a"/>
+            <rect x="8" y="4" width="6" height="2" fill="#4a2a7a"/>
+            <rect x="5" y="6" width="12" height="2" fill="#4a2a7a"/>
+            <rect x="8" y="5" width="6" height="1" fill="#f5c542"/>
+            <rect x="9" y="13" width="4" height="1" fill="#f5c542"/>
+            <rect x="6" y="19" width="10" height="1" fill="#f5c542"/>
+            <rect x="6" y="8" width="2" height="6" fill="#222"/>
+            <rect x="14" y="8" width="2" height="6" fill="#222"/>
+            <rect x="8" y="8" width="6" height="5" fill="#7bd389"/>
+            <rect x="4" y="15" width="2" height="2" fill="#7bd389"/>
+            <rect x="16" y="15" width="2" height="2" fill="#7bd389"/>
+            <rect x="9" y="10" width="1" height="1" fill="#ff3b3b"/>
+            <rect x="12" y="10" width="1" height="1" fill="#ff3b3b"/>
+            <rect x="11" y="11" width="1" height="1" fill="#5aa86a"/>
+            <rect x="10" y="12" width="2" height="1" fill="#000"/>
+            <rect x="7" y="26" width="3" height="2" fill="#000"/>
+            <rect x="12" y="26" width="3" height="2" fill="#000"/>
+            <rect x="6" y="14" width="10" height="5" fill="#3a1f5c"/>
+            <rect x="6" y="20" width="10" height="6" fill="#3a1f5c"/>
+            <rect x="2" y="6" width="1" height="22" fill="#6b3e26"/>
+            <rect x="1" y="3" width="3" height="3" fill="#7cff6b"/>
+          </g>
+          <g data-b="golem" style="display:none">
+            <rect x="6" y="1" width="8" height="6" fill="#9a7650"/>
+            <rect x="1" y="7" width="18" height="4" fill="#9a7650"/>
+            <rect x="4" y="11" width="12" height="9" fill="#9a7650"/>
+            <rect x="0" y="11" width="4" height="10" fill="#9a7650"/>
+            <rect x="16" y="11" width="4" height="10" fill="#9a7650"/>
+            <rect x="5" y="20" width="4" height="6" fill="#9a7650"/>
+            <rect x="11" y="20" width="4" height="6" fill="#9a7650"/>
+            <rect x="6" y="3" width="8" height="1" fill="#5a4630"/>
+            <rect x="8" y="6" width="4" height="1" fill="#5a4630"/>
+            <rect x="6" y="12" width="1" height="3" fill="#5a4630"/>
+            <rect x="13" y="16" width="1" height="3" fill="#5a4630"/>
+            <rect x="0" y="21" width="4" height="3" fill="#5a4630"/>
+            <rect x="16" y="21" width="4" height="3" fill="#5a4630"/>
+            <rect x="4" y="26" width="5" height="2" fill="#5a4630"/>
+            <rect x="11" y="26" width="5" height="2" fill="#5a4630"/>
+            <rect x="7" y="4" width="2" height="1" fill="#4fd1c5"/>
+            <rect x="11" y="4" width="2" height="1" fill="#4fd1c5"/>
+            <rect x="9" y="13" width="2" height="3" fill="#4fd1c5"/>
+            <rect x="2" y="7" width="3" height="1" fill="#4a9a4a"/>
+            <rect x="15" y="8" width="2" height="1" fill="#4a9a4a"/>
+          </g>
+          <g data-b="slime" style="display:none">
+            <rect x="6" y="6" width="8" height="2" fill="#f5c542"/>
+            <rect x="6" y="4" width="2" height="2" fill="#f5c542"/>
+            <rect x="9" y="3" width="2" height="3" fill="#f5c542"/>
+            <rect x="12" y="4" width="2" height="2" fill="#f5c542"/>
+            <rect x="9" y="6" width="2" height="1" fill="#ff3b3b"/>
+            <rect x="6" y="8" width="8" height="2" fill="#4caf50"/>
+            <rect x="4" y="10" width="12" height="3" fill="#4caf50"/>
+            <rect x="2" y="13" width="16" height="5" fill="#4caf50"/>
+            <rect x="1" y="18" width="18" height="4" fill="#4caf50"/>
+            <rect x="0" y="22" width="20" height="4" fill="#4caf50"/>
+            <rect x="0" y="26" width="20" height="2" fill="#2e7d32"/>
+            <rect x="8" y="21" width="4" height="1" fill="#2e7d32"/>
+            <rect x="5" y="12" width="2" height="2" fill="#8be38f"/>
+            <rect x="3" y="16" width="2" height="3" fill="#8be38f"/>
+            <rect x="6" y="16" width="3" height="3" fill="#fff"/>
+            <rect x="11" y="16" width="3" height="3" fill="#fff"/>
+            <rect x="7" y="17" width="2" height="2" fill="#000"/>
+            <rect x="12" y="17" width="2" height="2" fill="#000"/>
+          </g>
         </svg>
       </div>
 
@@ -659,48 +800,121 @@
               <rect x="10" y="3" width="1" height="8" fill="#aab3c4"/>
               <rect x="9" y="10" width="3" height="1" fill="#ff3b3b"/>
             </symbol>
+            <symbol id="mdr" viewBox="0 0 12 16">
+              <rect x="3" y="1" width="1" height="2" fill="#e6e6e6"/>
+              <rect x="8" y="1" width="1" height="2" fill="#e6e6e6"/>
+              <rect x="3" y="2" width="6" height="4" fill="#c83a3a"/>
+              <rect x="2" y="4" width="8" height="2" fill="#c83a3a"/>
+              <rect x="2" y="6" width="8" height="6" fill="#c83a3a"/>
+              <rect x="3" y="12" width="2" height="3" fill="#c83a3a"/>
+              <rect x="7" y="12" width="2" height="3" fill="#c83a3a"/>
+              <rect x="10" y="11" width="2" height="2" fill="#c83a3a"/>
+              <rect x="4" y="3" width="1" height="1" fill="#ffd23f"/>
+              <rect x="7" y="3" width="1" height="1" fill="#ffd23f"/>
+              <rect x="3" y="5" width="6" height="1" fill="#8a1f1f"/>
+              <rect x="0" y="6" width="2" height="4" fill="#8a1f1f"/>
+              <rect x="10" y="6" width="2" height="4" fill="#8a1f1f"/>
+              <rect x="4" y="7" width="4" height="4" fill="#f5c542"/>
+              <rect x="3" y="15" width="2" height="1" fill="#000"/>
+              <rect x="7" y="15" width="2" height="1" fill="#000"/>
+            </symbol>
+            <symbol id="mwt" viewBox="0 0 12 16">
+              <rect x="5" y="0" width="2" height="1" fill="#4a2a7a"/>
+              <rect x="4" y="1" width="4" height="2" fill="#4a2a7a"/>
+              <rect x="2" y="3" width="8" height="1" fill="#4a2a7a"/>
+              <rect x="4" y="4" width="4" height="3" fill="#7bd389"/>
+              <rect x="2" y="9" width="1" height="1" fill="#7bd389"/>
+              <rect x="9" y="9" width="1" height="1" fill="#7bd389"/>
+              <rect x="5" y="5" width="1" height="1" fill="#ff3b3b"/>
+              <rect x="7" y="5" width="1" height="1" fill="#ff3b3b"/>
+              <rect x="3" y="7" width="6" height="7" fill="#3a1f5c"/>
+              <rect x="4" y="14" width="2" height="2" fill="#000"/>
+              <rect x="6" y="14" width="2" height="2" fill="#000"/>
+              <rect x="10" y="5" width="1" height="7" fill="#6b3e26"/>
+              <rect x="9" y="4" width="3" height="1" fill="#7cff6b"/>
+            </symbol>
+            <symbol id="mgl" viewBox="0 0 12 16">
+              <rect x="4" y="1" width="4" height="3" fill="#9a7650"/>
+              <rect x="2" y="4" width="8" height="7" fill="#9a7650"/>
+              <rect x="0" y="5" width="2" height="6" fill="#9a7650"/>
+              <rect x="10" y="5" width="2" height="6" fill="#9a7650"/>
+              <rect x="3" y="11" width="2" height="4" fill="#9a7650"/>
+              <rect x="7" y="11" width="2" height="4" fill="#9a7650"/>
+              <rect x="5" y="2" width="1" height="1" fill="#4fd1c5"/>
+              <rect x="7" y="2" width="1" height="1" fill="#4fd1c5"/>
+              <rect x="5" y="6" width="2" height="2" fill="#4fd1c5"/>
+              <rect x="2" y="15" width="3" height="1" fill="#5a4630"/>
+              <rect x="7" y="15" width="3" height="1" fill="#5a4630"/>
+            </symbol>
+            <symbol id="msl" viewBox="0 0 12 16">
+              <rect x="3" y="7" width="6" height="2" fill="#4caf50"/>
+              <rect x="2" y="9" width="8" height="2" fill="#4caf50"/>
+              <rect x="1" y="11" width="10" height="4" fill="#4caf50"/>
+              <rect x="3" y="10" width="1" height="1" fill="#8be38f"/>
+              <rect x="4" y="11" width="1" height="2" fill="#000"/>
+              <rect x="7" y="11" width="1" height="2" fill="#000"/>
+              <rect x="1" y="15" width="10" height="1" fill="#2e7d32"/>
+            </symbol>
           </defs>
         </svg>
 
+        <!-- Duel 0: Ollama knight vs dark knight -->
+        <div class="unit ally ollama" style="--s: 2%; --m: 35%; bottom: 6px; animation-delay: -8.3s;">
+          <span class="tag">OLLAMA</span>
+          <svg viewBox="0 0 12 16"><use href="#kn"/></svg>
+        </div>
+        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 6px; animation-delay: -8.3s;">
+          <span class="white-flag"></span>
+          <span class="tag">BUGS</span>
+          <svg viewBox="0 0 12 16"><use class="foe-sprite" href="#dk"/></svg>
+        </div>
+        <span class="spark" style="bottom: 22px; animation-delay: -8.3s;"></span>
+
         <!-- Duel 1: Claude knight vs dark knight -->
-        <div class="unit ally claude" style="--s: 2%; --m: 35%; bottom: 6px; animation-delay: 0s;">
+        <div class="unit ally claude" style="--s: 2%; --m: 35%; bottom: 36px; animation-delay: 0s;">
           <span class="tag">CLAUDE</span>
           <svg viewBox="0 0 12 16"><use href="#kn"/></svg>
         </div>
-        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 6px; animation-delay: 0s;">
+        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 36px; animation-delay: 0s;">
           <span class="white-flag"></span>
-          <svg viewBox="0 0 12 16"><use href="#dk"/></svg>
+          <span class="tag">BUGS</span>
+          <svg viewBox="0 0 12 16"><use class="foe-sprite" href="#dk"/></svg>
         </div>
-        <span class="spark" style="bottom: 22px; animation-delay: 0s;"></span>
+        <span class="spark" style="bottom: 52px; animation-delay: 0s;"></span>
 
         <!-- Duel 2: Codex knight vs dark knight -->
-        <div class="unit ally codex" style="--s: 2%; --m: 35%; bottom: 36px; animation-delay: -3.3s;">
+        <div class="unit ally codex" style="--s: 2%; --m: 35%; bottom: 66px; animation-delay: -3.3s;">
           <span class="tag">CODEX</span>
           <svg viewBox="0 0 12 16"><use href="#kn"/></svg>
         </div>
-        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 36px; animation-delay: -3.3s;">
+        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 66px; animation-delay: -3.3s;">
           <span class="white-flag"></span>
-          <svg viewBox="0 0 12 16"><use href="#dk"/></svg>
+          <span class="tag">BUGS</span>
+          <svg viewBox="0 0 12 16"><use class="foe-sprite" href="#dk"/></svg>
         </div>
-        <span class="spark" style="bottom: 52px; animation-delay: -3.3s;"></span>
+        <span class="spark" style="bottom: 82px; animation-delay: -3.3s;"></span>
 
         <!-- Duel 3: AI code knight vs dark knight -->
-        <div class="unit ally ai-coder" style="--s: 2%; --m: 35%; bottom: 66px; animation-delay: -6.6s;">
+        <div class="unit ally ai-coder" style="--s: 2%; --m: 35%; bottom: 96px; animation-delay: -6.6s;">
           <span class="tag">AI CODER</span>
           <svg viewBox="0 0 12 16"><use href="#kn"/></svg>
         </div>
-        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 66px; animation-delay: -6.6s;">
+        <div class="unit foe" style="--es: 94%; --em: 41%; bottom: 96px; animation-delay: -6.6s;">
           <span class="white-flag"></span>
-          <svg viewBox="0 0 12 16"><use href="#dk"/></svg>
+          <span class="tag">BUGS</span>
+          <svg viewBox="0 0 12 16"><use class="foe-sprite" href="#dk"/></svg>
         </div>
-        <span class="spark" style="bottom: 82px; animation-delay: -6.6s;"></span>
+        <span class="spark" style="bottom: 112px; animation-delay: -6.6s;"></span>
       </div>
     </div>
 
     <div class="fight-ui">
-      <button class="btn" id="attack-btn" type="button">ATTACK!</button>
-      <button class="btn alt" id="rematch-btn" type="button" hidden>REMATCH</button>
-      <span id="log">Hits: 0 · Keep attacking the COLLEGE DEGREE!</span>
+      <div class="skills">
+        <button class="btn" id="attack-btn" type="button" data-skill="sword">SWORD</button>
+        <button class="btn fire" type="button" data-skill="fire">FIREBALL</button>
+        <button class="btn bolt" type="button" data-skill="bolt">LIGHTNING</button>
+      </div>
+      <span id="log">Hits: 0 · Keep attacking the PRODUCTION BUG!</span>
     </div>
   </header>
 
@@ -1036,25 +1250,30 @@
       const boss = document.getElementById('boss');
       const hpFill = document.getElementById('hp-fill');
       const bossWrap = document.querySelector('.boss-wrap');
-      const btn = document.getElementById('attack-btn');
+      const skillBtns = document.querySelectorAll('[data-skill]');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      // hitAt: ms until the hit lands; cooldown: ms before the skill can be used again
+      const SKILLS = {
+        sword: { name: 'SWORD', min: 2, max: 5, hitAt: 180, cooldown: 0, color: '#ffd23f' },
+        fire: { name: 'FIREBALL', min: 5, max: 9, hitAt: 450, cooldown: 1500, color: '#ff8a3d' },
+        bolt: { name: 'LIGHTNING', min: 8, max: 13, hitAt: 300, cooldown: 3500, color: '#9fb0ff' },
+      };
       const log = document.getElementById('log');
 
-      function showDamage(text) {
+      function showDamage(text, crit) {
         const span = document.createElement('span');
-        span.className = 'dmg';
+        span.className = crit ? 'dmg crit' : 'dmg';
         span.textContent = text;
         bossWrap.appendChild(span);
         setTimeout(() => span.remove(), 900);
       }
 
       const scene = document.getElementById('scene');
-      const rematchBtn = document.getElementById('rematch-btn');
 
       function victory() {
         scene.classList.add('victory');
-        btn.disabled = true;
-        rematchBtn.hidden = false;
-        log.textContent = 'VICTORY! The COLLEGE DEGREE has fallen and surrendered. Hits: ' + hits;
+        skillBtns.forEach((b) => (b.disabled = true));
+        log.textContent = 'VICTORY! The PRODUCTION BUG has fallen and surrendered. Hits: ' + hits + ' · Next boss incoming...';
         const colors = ['#ffd23f', '#ff3b3b', '#4fd1c5', '#7c8cf8', '#ff7ab6'];
         for (let i = 0; i < 18; i++) {
           const piece = document.createElement('span');
@@ -1064,46 +1283,151 @@
           piece.style.animationDelay = -Math.random() * 2.4 + 's';
           scene.appendChild(piece);
         }
+        setTimeout(nextBoss, 3500); // let PJ celebrate before the next boss arrives
       }
 
-      function rematch() {
+      // Boss line-up: first round in this order, then shuffled rounds forever
+      const BOSSES = ['bug', 'dragon', 'witch', 'golem', 'slime'];
+      const MINIONS = { bug: 'dk', dragon: 'mdr', witch: 'mwt', golem: 'mgl', slime: 'msl' };
+      let lineup = BOSSES.slice();
+      let stage = 0;
+
+      function shuffled(list, notFirst) {
+        const a = list.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        if (a[0] === notFirst) [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]]; // never the same boss twice in a row
+        return a;
+      }
+
+      function showBoss(key) {
+        boss.querySelectorAll('[data-b]').forEach((g) => (g.style.display = g.dataset.b === key ? '' : 'none'));
+        document.querySelectorAll('.foe-sprite').forEach((u) => u.setAttribute('href', '#' + MINIONS[key]));
+      }
+
+      function nextBoss() {
+        const last = lineup[stage];
+        stage += 1;
+        if (stage === lineup.length) {
+          lineup = shuffled(BOSSES, last);
+          stage = 0;
+        }
+        showBoss(lineup[stage]);
         scene.classList.remove('victory');
         scene.querySelectorAll('.confetti').forEach((n) => n.remove());
+        boss.classList.remove('hurt');
         hp = MAX_HP;
         hpFill.style.width = '100%';
-        btn.disabled = false;
-        rematchBtn.hidden = true;
-        log.textContent = 'Round 2! The COLLEGE DEGREE is back. Hits: ' + hits;
+        skillBtns.forEach((b) => (b.disabled = false));
+        log.textContent = 'A new boss appears! Hits: ' + hits + ' · Keep attacking the PRODUCTION BUG!';
       }
 
-      function attack() {
-        if (busy || hp === 0) return;
+      // centre of an element, in px relative to the scene
+      function spot(el) {
+        const s = scene.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2 };
+      }
+
+      function addFx(cls, x, y, life) {
+        const n = document.createElement('span');
+        setTimeout(() => n.remove(), life);
+        n.className = cls;
+        n.style.left = x + 'px';
+        n.style.top = y + 'px';
+        scene.appendChild(n);
+        return n;
+      }
+
+      function fireball() {
+        const a = spot(hero), b = spot(boss);
+        const ball = addFx('fireball', a.x, a.y, SKILLS.fire.hitAt);
+        ball.animate([
+          { transform: 'translate(-50%, -50%) scale(0.6) rotate(0deg)' },
+          { transform: `translate(calc(-50% + ${b.x - a.x}px), calc(-50% + ${b.y - a.y}px)) scale(1.5) rotate(360deg)` },
+        ], { duration: SKILLS.fire.hitAt, easing: 'ease-in' });
+      }
+
+      function lightning() {
+        const b = spot(boss);
+        const bolt = addFx('bolt-fx', b.x, 0, 500);
+        bolt.style.height = b.y + 'px';
+        bolt.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0.3 }, { opacity: 1 }, { opacity: 0 }],
+          { duration: 500, easing: 'steps(5)' });
+        scene.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(2.2)' }, { filter: 'brightness(1)' }],
+          { duration: 300, delay: SKILLS.bolt.hitAt - 60 });
+      }
+
+      function sparks(color, count) {
+        const b = spot(boss);
+        for (let i = 0; i < count; i++) {
+          const p = addFx('particle', b.x, b.y, 500);
+          p.style.background = i % 2 ? color : '#fff';
+          const angle = (i / count) * Math.PI * 2;
+          const dist = 30 + Math.random() * 40;
+          p.animate([
+            { transform: 'translate(-50%, -50%)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px))`, opacity: 0 },
+          ], { duration: 500, easing: 'ease-out' });
+        }
+      }
+
+      function shake(px) {
+        scene.animate([
+          { transform: 'translate(0, 0)' },
+          { transform: `translate(${px}px, ${-px / 2}px)` },
+          { transform: `translate(${-px}px, ${px / 2}px)` },
+          { transform: `translate(${px / 2}px, 0)` },
+          { transform: 'translate(0, 0)' },
+        ], { duration: 260 });
+      }
+
+      const readyAt = { sword: 0, fire: 0, bolt: 0 };
+
+      function attack(key) {
+        const skill = SKILLS[key];
+        if (busy || hp === 0 || Date.now() < readyAt[key]) return;
         busy = true;
-        hero.classList.add('fight');
+        const pose = key === 'sword' ? ['fight'] : ['cast', 'cast-' + key];
+        hero.classList.add(...pose);
+        if (skill.cooldown) {
+          readyAt[key] = Date.now() + skill.cooldown;
+          const b = document.querySelector(`[data-skill="${key}"]`);
+          b.disabled = true;
+          setTimeout(() => { if (hp > 0) b.disabled = false; }, skill.cooldown);
+        }
+        if (!calm.matches && key === 'fire') fireball();
+        if (!calm.matches && key === 'bolt') lightning();
         setTimeout(() => {
-          const dmg = 2 + Math.floor(Math.random() * 4); // 2 to 5 damage: a little hurt
+          const crit = Math.random() < 0.2;
+          const dmg = (skill.min + Math.floor(Math.random() * (skill.max - skill.min + 1))) * (crit ? 2 : 1);
           hp = Math.max(0, hp - dmg);
           hits += 1;
           hpFill.style.width = (hp / MAX_HP) * 100 + '%';
-          showDamage('-' + dmg);
+          showDamage((crit ? 'CRIT -' : '-') + dmg, crit);
+          if (!calm.matches) {
+            sparks(skill.color, crit ? 16 : 10);
+            shake(crit ? 8 : key === 'bolt' ? 6 : 3);
+          }
           boss.classList.remove('hurt');
           void boss.offsetWidth; // restart the hurt flash
           boss.classList.add('hurt');
           if (hp === 0) {
             victory();
           } else {
-            log.textContent = 'Hits: ' + hits + ' · Keep attacking the COLLEGE DEGREE!';
+            log.textContent = skill.name + ' -' + dmg + (crit ? ' CRITICAL!' : '') + ' · Hits: ' + hits + ' · Keep attacking the PRODUCTION BUG!';
           }
-        }, 180);
+        }, skill.hitAt);
         setTimeout(() => {
-          hero.classList.remove('fight');
+          hero.classList.remove('fight', 'cast', 'cast-fire', 'cast-bolt');
           busy = false;
-        }, 450);
+        }, skill.hitAt + 270);
       }
 
-      btn.addEventListener('click', attack);
-      boss.addEventListener('click', attack);
-      rematchBtn.addEventListener('click', rematch);
+      skillBtns.forEach((b) => b.addEventListener('click', () => attack(b.dataset.skill)));
+      boss.addEventListener('click', () => attack('sword'));
 
       // Princess Christine: click (or Enter/Space) to toggle her chat bubble
       const princess = document.getElementById('princess');
